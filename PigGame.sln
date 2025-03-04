@@ -1,0 +1,56 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35825.156 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PigGame.API", "backend\PigGame.API\PigGame.API.csproj", "{4E696558-438A-41FA-A6FD-6DDD4EAA9062}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend", "backend", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "frontend", "frontend", "{81E48165-8864-42E8-BA87-16C9778637DC}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "database", "database", "{90125B84-E185-48A4-9D35-4633DADB1B25}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PigGame.Data", "PigGame.Data\PigGame.Data.csproj", "{781B518C-1576-44B5-B744-54148BB2C207}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "PigGame.Database", "PigGame.Database\PigGame.Database.sqlproj", "{725549BE-A9AC-4497-A260-6452A0AE4300}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4E696558-438A-41FA-A6FD-6DDD4EAA9062}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4E696558-438A-41FA-A6FD-6DDD4EAA9062}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4E696558-438A-41FA-A6FD-6DDD4EAA9062}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4E696558-438A-41FA-A6FD-6DDD4EAA9062}.Release|Any CPU.Build.0 = Release|Any CPU
+		{781B518C-1576-44B5-B744-54148BB2C207}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{781B518C-1576-44B5-B744-54148BB2C207}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{781B518C-1576-44B5-B744-54148BB2C207}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{781B518C-1576-44B5-B744-54148BB2C207}.Release|Any CPU.Build.0 = Release|Any CPU
+		{725549BE-A9AC-4497-A260-6452A0AE4300}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{725549BE-A9AC-4497-A260-6452A0AE4300}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{725549BE-A9AC-4497-A260-6452A0AE4300}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{725549BE-A9AC-4497-A260-6452A0AE4300}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{725549BE-A9AC-4497-A260-6452A0AE4300}.Release|Any CPU.Build.0 = Release|Any CPU
+		{725549BE-A9AC-4497-A260-6452A0AE4300}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{4E696558-438A-41FA-A6FD-6DDD4EAA9062} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{781B518C-1576-44B5-B744-54148BB2C207} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{725549BE-A9AC-4497-A260-6452A0AE4300} = {90125B84-E185-48A4-9D35-4633DADB1B25}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C2D241A8-D77D-4866-8454-92F5B49081DE}
+	EndGlobalSection
+EndGlobal
