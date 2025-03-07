@@ -1,17 +1,20 @@
 <!-- src/components/pig-designer/PigPreview.vue -->
 <script setup lang="ts">
 import { ref, onMounted, watch, nextTick } from 'vue';
-import { SVG } from '@svgdotjs/svg.js';
+import { SVG, Svg } from '@svgdotjs/svg.js';
+import { SvgService } from '@/services/svg/svg-service';
 
 const props = defineProps<{
   bodyComponent: string;
   headComponent: string;
 }>();
 
+const svgService = new SvgService();
+
 // Reference to the container element
 const svgContainer = ref<HTMLDivElement | null>(null);
 // Reference to the SVG.js instance
-const svgDrawing = ref<any>(null);
+const svgDrawing = ref<Svg | null>(null);
 
 // Connection points defined relative to each part's coordinate system
 const bodyHeadConnection = ref({ x: 70, y: 40 });
@@ -35,69 +38,27 @@ function log(message: string) {
   }
 }
 
-// Function to clear the SVG container but maintain viewBox
-function clearSvg() {
-  if (svgDrawing.value) {
-    // Store the current viewBox before clearing
-    if (svgDrawing.value.viewbox) {
-      const vb = svgDrawing.value.viewbox();
-      if (vb && vb.width > 0) {
-        currentViewBox.value = `${vb.x} ${vb.y} ${vb.width} ${vb.height}`;
-        log(`Stored viewBox: ${currentViewBox.value}`);
-      }
-    }
-
-    // Clear but preserve the viewBox
-    const nested = svgDrawing.value.findOne('#main-container');
-    if (nested) {
-      nested.clear();
-      log('Cleared SVG contents while preserving container');
-    } else {
-      // Full clear as fallback
-      svgDrawing.value.clear();
-      log('Full SVG clear (no container found)');
-    }
-  }
-}
-
-// Helper function to extract SVG content
-async function fetchSvgContent(url: string) {
-  try {
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(
-        `Failed to fetch ${url}: ${response.status} ${response.statusText}`
-      );
-    }
-    const text = await response.text();
-    return text;
-  } catch (error) {
-    log(`Error fetching SVG: ${error}`);
-    throw error;
-  }
-}
-
 // Initialize the SVG drawing with a stable structure
-function initializeSvgDrawing() {
-  if (!svgContainer.value) return false;
+// function initializeSvgDrawing() {
+//   if (!svgContainer.value) return false;
 
-  if (!svgDrawing.value) {
-    // Create the main SVG drawing
-    svgDrawing.value = SVG().addTo(svgContainer.value).size('100%', '100%');
+//   if (!svgDrawing.value) {
+//     // Create the main SVG drawing
+//     svgDrawing.value = SVG().addTo(svgContainer.value).size('100%', '100%');
 
-    // Set the initial viewBox
-    svgDrawing.value.viewbox(currentViewBox.value);
+//     // Set the initial viewBox
+//     svgDrawing.value.viewbox(currentViewBox.value);
 
-    // Create a nested group that will contain all content
-    // This allows us to clear the content without affecting the main SVG
-    svgDrawing.value.group().id('main-container');
+//     // Create a nested group that will contain all content
+//     // This allows us to clear the content without affecting the main SVG
+//     svgDrawing.value.group().id('main-container');
 
-    log('Initialized SVG drawing with stable container');
-    return true;
-  }
+//     log('Initialized SVG drawing with stable container');
+//     return true;
+//   }
 
-  return true;
-}
+//   return true;
+// }
 
 // For development: Debug values to help with adjustment
 const debug = ref(false);
@@ -125,8 +86,12 @@ function toggleDebug() {
 
 // Update function to handle changes to connection points
 function updatePigSvg(rebuildAll = false) {
-  if (!svgDrawing.value) {
-    if (!initializeSvgDrawing()) return;
+  if (!svgDrawing.value && svgContainer.value) {
+    svgDrawing.value = svgService.initializeSvgDrawing(
+      svgContainer.value,
+      currentViewBox.value
+    );
+    if (!svgDrawing.value) return;
   }
 
   const mainContainer = svgDrawing.value.findOne('#main-container');
@@ -191,8 +156,12 @@ async function buildPigSvg() {
   log('Building full pig SVG...');
 
   // Initialize or get the drawing
-  if (!svgDrawing.value) {
-    if (!initializeSvgDrawing()) return;
+  if (!svgDrawing.value && svgContainer.value) {
+    svgDrawing.value = svgService.initializeSvgDrawing(
+      svgContainer.value,
+      currentViewBox.value
+    );
+    if (!svgDrawing.value) return;
   }
 
   // Get the main container
@@ -211,8 +180,8 @@ async function buildPigSvg() {
 
     // Fetch SVG content
     const [bodyText, headText] = await Promise.all([
-      fetchSvgContent(props.bodyComponent),
-      fetchSvgContent(props.headComponent),
+      svgService.fetchSvgContent(props.bodyComponent),
+      svgService.fetchSvgContent(props.headComponent),
     ]);
 
     // Add body
