@@ -27,13 +27,27 @@ import { RouterLink } from 'vue-router';
         >
           Design Pig
         </RouterLink>
-        <!-- <RouterLink
+        <RouterLink
+          :to="{ name: 'FeedingArea' }"
+          class="hover:text-blue-600 transition-colors"
+          active-class="text-blue-600"
+        >
+          Feed Pig
+        </RouterLink>
+        <RouterLink
+          :to="{ name: 'TasksAndGoals' }"
+          class="hover:text-blue-600 transition-colors"
+          active-class="text-blue-600"
+        >
+          Tasks & Goals
+        </RouterLink>
+        <RouterLink
           :to="{ name: 'Leaderboard' }"
           class="hover:text-blue-600 transition-colors"
           active-class="text-blue-600"
         >
           Leaderboard
-        </RouterLink> -->
+        </RouterLink>
       </div>
     </div>
   </nav>
