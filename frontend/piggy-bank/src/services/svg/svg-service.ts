@@ -348,3 +348,5 @@ export const svgService = {
 };
 
 export type SvgService = typeof svgService;
+
+export type { Svg }; // export the Svg type so consumers don't need to import svg.js

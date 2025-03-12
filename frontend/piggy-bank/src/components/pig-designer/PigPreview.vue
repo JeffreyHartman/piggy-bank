@@ -1,8 +1,7 @@
 <!-- src/components/pig-designer/PigPreview.vue -->
 <script setup lang="ts">
 import { ref, onMounted, watch, nextTick } from 'vue';
-import { Svg } from '@svgdotjs/svg.js';
-import { svgService } from '@/services/svg/svg-service';
+import { svgService, type Svg } from '@/services/svg/svg-service';
 
 const props = defineProps<{
   bodyComponent: string;
