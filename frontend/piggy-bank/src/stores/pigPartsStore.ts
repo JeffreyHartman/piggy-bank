@@ -3,6 +3,8 @@ import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import partsData from '../data/pig-parts.json';
 
+const STORAGE_KEY = 'savedPigDesign';
+
 export interface ConnectionPoint {
   x: number;
   y: number;
@@ -23,9 +25,14 @@ export interface UserPig {
   headId: string;
   earsId?: string;
   accessoriesIds?: string[];
+  name?: string;
+  lastSaved?: string;
 }
 
 export const usePigPartsStore = defineStore('pigParts', () => {
+  // Initialize with saved design or defaults
+  const savedDesign = loadSavedDesign();
+  
   // All available pig parts
   const bodies = ref<PigPart[]>(partsData.bodies);
   const heads = ref<PigPart[]>(partsData.heads);
@@ -33,10 +40,47 @@ export const usePigPartsStore = defineStore('pigParts', () => {
   const accessories = ref<PigPart[]>(partsData.accessories);
 
   // Currently selected pig configuration
-  const selectedPig = ref<UserPig>({
+  const selectedPig = ref<UserPig>(savedDesign || {
     bodyId: bodies.value[0]?.id || '',
     headId: heads.value[0]?.id || '',
   });
+
+  /**
+   * Loads pig from local storage
+   * TODO: This will be refactored to load from database using API
+   * @returns UserPig - The saved pig design or null if none exists
+   */
+  function loadSavedDesign(): UserPig | null {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch (error) {
+      console.error('Error loading saved pig design:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Saves pig design to local storage
+   * TODO: This will be refactored to save to database using API
+   * @param name Name of pig
+   */
+  function savePigDesign(name: string): void {
+    const pigDesign: UserPig = {
+      ...selectedPig.value,
+      name,
+      lastSaved: new Date().toISOString()
+    };
+    
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(pigDesign));
+      selectedPig.value = pigDesign;
+      console.log('Saved pig design:', pigDesign);
+    } catch (error) {
+      console.error('Error saving pig design:', error);
+      throw new Error('Failed to save pig design');
+    }
+  }
 
   // Computed properties for selected parts
   const selectedBody = computed(() =>
@@ -72,20 +116,6 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     }
   }
 
-  // Function to save a pig design
-  function savePigDesign(name: string): UserPig {
-    // In a real app, this would save to a database
-    // For now, we'll just return the current pig configuration
-    const pigDesign = { ...selectedPig.value, name };
-    console.log('Saved pig design:', pigDesign);
-    return pigDesign;
-  }
-
-  // Function to load a pig design
-  function loadPigDesign(pigDesign: UserPig) {
-    selectedPig.value = { ...pigDesign };
-  }
-
   return {
     // All parts
     bodies,
@@ -104,6 +134,6 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     selectHead,
     selectEars,
     savePigDesign,
-    loadPigDesign,
+    loadSavedDesign,
   };
 });

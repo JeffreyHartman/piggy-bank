@@ -8,11 +8,11 @@ const props = defineProps<{
   headComponent: string;
 }>();
 
-// References
 const svgContainer = ref<HTMLDivElement | null>(null);
 const svgDrawing = ref<Svg | null>(null);
 
 // Connection points defined relative to each part's coordinate system
+// TODO: refactor this into something we can reuse elsewhere
 const bodyHeadConnection = ref({ x: 70, y: 40 });
 const headBodyConnection = ref({ x: 20, y: 60 });
 
@@ -41,7 +41,12 @@ function toggleDebug() {
   }
 }
 
-// Main function to update the pig
+/**
+ * Update the pig based on the current props and connection points.
+ * This function is called whenever the props or connection points change.
+ * Note: This is still tightly coupled with svg.js despite a lot of abstraction into svg-service.ts.
+ *        If svg library or logic changes, this may need to be refactored as well.
+ */
 async function updatePig() {
   try {
     // Initialize SVG if needed
@@ -64,6 +69,12 @@ async function updatePig() {
       debug.value
     );
 
+    // Ensure proper z-indexing after building
+    const headGroup = pigGroup.findOne('#head-group');
+    if (headGroup) {
+      headGroup.forward();
+    }
+
     // Update viewBox
     currentViewBox.value = svgService.updateViewBoxIfNeeded(
       svgDrawing.value,
@@ -83,7 +94,10 @@ watch(
   }
 );
 
-// Watch for connection point changes
+/**
+ * Watch for connection point changes
+ * Should only occur in debug mode
+ */
 watch(
   () => [
     bodyHeadConnection.value.x,
@@ -127,9 +141,6 @@ onMounted(async () => {
         class="p-2 bg-gray-200 border-b text-xs font-bold flex justify-between"
       >
         <span>Debug Controls</span>
-        <button @click="toggleDebug" class="text-xs hover:underline">
-          Hide Debug
-        </button>
       </div>
 
       <!-- Connection point controls -->
