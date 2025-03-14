@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35825.156 d17.13
+VisualStudioVersion = 17.13.35825.156
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PigGame.API", "backend\PigGame.API\PigGame.API.csproj", "{4E696558-438A-41FA-A6FD-6DDD4EAA9062}"
 EndProject
@@ -20,6 +20,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		.gitignore = .gitignore
 		README.md = README.md
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PigGameLibrary", "PigGameLibrary\PigGameLibrary.csproj", "{30145E0D-5EC3-44ED-9ED1-CC55B08F56C8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -41,6 +43,10 @@ Global
 		{725549BE-A9AC-4497-A260-6452A0AE4300}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{725549BE-A9AC-4497-A260-6452A0AE4300}.Release|Any CPU.Build.0 = Release|Any CPU
 		{725549BE-A9AC-4497-A260-6452A0AE4300}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{30145E0D-5EC3-44ED-9ED1-CC55B08F56C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{30145E0D-5EC3-44ED-9ED1-CC55B08F56C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{30145E0D-5EC3-44ED-9ED1-CC55B08F56C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{30145E0D-5EC3-44ED-9ED1-CC55B08F56C8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -49,6 +55,7 @@ Global
 		{4E696558-438A-41FA-A6FD-6DDD4EAA9062} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{781B518C-1576-44B5-B744-54148BB2C207} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 		{725549BE-A9AC-4497-A260-6452A0AE4300} = {90125B84-E185-48A4-9D35-4633DADB1B25}
+		{30145E0D-5EC3-44ED-9ED1-CC55B08F56C8} = {90125B84-E185-48A4-9D35-4633DADB1B25}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {C2D241A8-D77D-4866-8454-92F5B49081DE}
