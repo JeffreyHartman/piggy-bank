@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace PigGameLibrary.Models
 {
-    class PigModel
+    public class PigModel
     {
         public int Id { get; set; }
         public int UserId { get; set; }
