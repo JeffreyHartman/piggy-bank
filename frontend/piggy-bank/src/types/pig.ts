@@ -7,13 +7,19 @@ export interface ConnectionPoint {
 export interface PigPart {
   id: string;
   name: string;
-  type: 'body' | 'head' | 'eyes' | 'ears' | 'nose' | 'accessories';
-  svgPath: string;
+  path: string;
   connectionPoints: {
     [key: string]: ConnectionPoint;
   };
-  // Additional attributes like color options, unlocked status, etc.
-  colorOptions?: string[];
-  unlocked: boolean;
+  enabled: boolean;
   previewImage?: string;
+}
+
+export interface UserPig {
+  bodyId: string;
+  headId: string;
+  earsId?: string;
+  accessoriesIds?: string[];
+  name?: string;
+  lastSaved?: string;
 }

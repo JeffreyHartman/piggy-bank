@@ -1,89 +1,30 @@
-<!-- src/components/pig-designer/PigPart.vue -->
+<!-- src/components/pig-designer/parts/PigPart.vue -->
 <script setup lang="ts">
-import { computed } from 'vue';
+import { usePigPartLoader } from '@/composables/usePigPartLoader';
+import type { ConnectionPoint } from '@/types/pig';
 
-// Define the type for connection points
-interface ConnectionPoint {
-  id: string;
-  x: number;
-  y: number;
-}
-
-// Define props for this component
 const props = defineProps<{
-  // Path to the SVG file
-  svgPath: string;
-
-  // SVG dimensions for proper scaling
-  width: number;
-  height: number;
-
-  // Connection points for this part
-  connectionPoints: ConnectionPoint[];
-
-  // If this part connects to another, specify which connection point to use
-  connectionId?: string;
-
-  // The part this connects to (if any)
-  connectedTo?: {
-    connectionPoints: ConnectionPoint[];
-    x: number;
-    y: number;
-  };
-
-  // Base position (if not connected to another part)
+  path: string;
+  debug?: boolean;
   x?: number;
   y?: number;
-
-  // Scaling factor
-  scale?: number;
+  connectionPoints: Record<string, ConnectionPoint>;
 }>();
 
-// Set default values for optional props
-const scale = computed(() => props.scale || 1);
-const x = computed(() => props.x || 0);
-const y = computed(() => props.y || 0);
+// Use the composable to load the SVG content
+const { svgContent } = usePigPartLoader(props.path);
 
-// Calculate position based on connection points if connected to another part
-const position = computed(() => {
-  // If not connected to another part, use the base position
-  if (!props.connectedTo || !props.connectionId) {
-    return { x: x.value, y: y.value };
-  }
-
-  // Find the connection points to align
-  const sourcePoint = props.connectionPoints.find(
-    (p) => p.id === props.connectionId
-  );
-  const targetPoint = props.connectedTo.connectionPoints.find(
-    (p) => p.id === props.connectionId
-  );
-
-  // If either connection point is missing, fall back to base position
-  if (!sourcePoint || !targetPoint) {
-    return { x: x.value, y: y.value };
-  }
-
-  // Calculate the position that aligns the connection points
-  return {
-    x: props.connectedTo.x + targetPoint.x - sourcePoint.x * scale.value,
-    y: props.connectedTo.y + targetPoint.y - sourcePoint.y * scale.value,
-  };
-});
-
-// Set the SVG's transform style
-const transform = computed(() => {
-  return `translate(${position.value.x}px, ${position.value.y}px) scale(${scale.value})`;
+// Expose connection points for parent components if needed
+defineExpose({
+  connectionPoints: props.connectionPoints
 });
 </script>
 
 <template>
-  <img
-    :src="svgPath"
-    :style="{ transform }"
-    class="absolute"
-    :width="width * scale"
-    :height="height * scale"
-    alt="Pig part"
-  />
+  <g class="pig-part" :transform="`translate(${x || 0}, ${y || 0})`">
+    <!-- Render the SVG content -->
+    <!-- eslint-disable vue/no-v-text-v-html-on-component -->
+    <g v-html="svgContent"></g>
+    <!-- eslint-enable vue/no-v-text-v-html-on-component -->
+  </g>
 </template>
