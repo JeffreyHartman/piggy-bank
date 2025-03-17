@@ -5,20 +5,17 @@ import PigPartSelector from '@/components/pig-designer/PigPartSelector.vue';
 import PigPreview from '@/components/pig-designer/PigPreview.vue';
 import { usePigPartsStore } from '../stores/pigPartsStore';
 
-// Use the centralized Pinia store for pig parts
 const pigPartsStore = usePigPartsStore();
 const pigName = ref(pigPartsStore.selectedPig.name || '');
 
-// Computed properties for the selected components' paths
-const selectedBodyComponent = computed(
+const selectedBodyPath = computed(
   () => pigPartsStore.selectedBody?.path || ''
 );
 
-const selectedHeadComponent = computed(
+const selectedHeadPath = computed(
   () => pigPartsStore.selectedHead?.path || ''
 );
 
-// Compute the selected IDs for v-model binding
 const selectedBodyId = computed({
   get: () => pigPartsStore.selectedPig.bodyId,
   set: (value: string) => pigPartsStore.selectBody(value),
@@ -29,7 +26,6 @@ const selectedHeadId = computed({
   set: (value: string) => pigPartsStore.selectHead(value),
 });
 
-// Function to save the current pig design
 function savePigDesign() {
   try {
     if (!pigName.value.trim()) {
@@ -91,8 +87,8 @@ function savePigDesign() {
       <!-- Preview Area -->
       <div class="flex-1 bg-white rounded-lg shadow p-8">
         <PigPreview
-          :bodyComponent="selectedBodyComponent"
-          :headComponent="selectedHeadComponent"
+          :bodyPath="selectedBodyPath"
+          :headPath="selectedHeadPath"
         />
       </div>
     </div>

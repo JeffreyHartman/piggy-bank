@@ -7,7 +7,7 @@
       "connectionPoints": {
         "head": { "x": 70, "y": 40 }
       },
-      "unlocked": true
+      "enabled": true
     }
   ],
   "heads": [
@@ -18,7 +18,7 @@
       "connectionPoints": {
         "body": { "x": 20, "y": 60 }
       },
-      "unlocked": true
+      "enabled": true
     },
     {
       "id": "oval",
@@ -27,52 +27,52 @@
       "connectionPoints": {
         "body": { "x": 25, "y": 65 }
       },
-      "unlocked": true
+      "enabled": true
     },
     {
       "id": "happy",
       "name": "Happy Head",
       "path": "/src/assets/pig-parts/heads/happy.svg",
       "connectionPoints": {
-        "body": { "x": 30, "y": 55 }
+        "body": { "x": 20, "y": 60 }
       },
-      "unlocked": true
+      "enabled": true
     },
     {
       "id": "sad",
       "name": "Sad Head",
       "path": "/src/assets/pig-parts/heads/sad.svg",
       "connectionPoints": {
-        "body": { "x": 30, "y": 55 }
+        "body": { "x": 20, "y": 60 }
       },
-      "unlocked": true
+      "enabled": true
     },
     {
       "id": "grumpy",
       "name": "Grumpy Head",
       "path": "/src/assets/pig-parts/heads/grumpy.svg",
       "connectionPoints": {
-        "body": { "x": 30, "y": 55 }
+        "body": { "x": 20, "y": 60 }
       },
-      "unlocked": true
+      "enabled": true
     },
     {
       "id": "vampire",
       "name": "Vampire Head",
       "path": "/src/assets/pig-parts/heads/vampire.svg",
       "connectionPoints": {
-        "body": { "x": 30, "y": 55 }
+        "body": { "x": 20, "y": 60 }
       },
-      "unlocked": true
+      "enabled": false
     },
     {
       "id": "robot",
       "name": "Robot Head",
       "path": "/src/assets/pig-parts/heads/robot.svg",
       "connectionPoints": {
-        "body": { "x": 30, "y": 55 }
+        "body": { "x": 20, "y": 60 }
       },
-      "unlocked": true
+      "enabled": true
     }
   ],
   "ears": [],

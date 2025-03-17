@@ -2,32 +2,9 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import partsData from '../data/pig-parts.json';
+import type { PigPart, UserPig } from '@/types/pig';
 
 const STORAGE_KEY = 'savedPigDesign';
-
-export interface ConnectionPoint {
-  x: number;
-  y: number;
-}
-
-export interface PigPart {
-  id: string;
-  name: string;
-  path: string;
-  connectionPoints: {
-    [key: string]: ConnectionPoint;
-  };
-  unlocked: boolean;
-}
-
-export interface UserPig {
-  bodyId: string;
-  headId: string;
-  earsId?: string;
-  accessoriesIds?: string[];
-  name?: string;
-  lastSaved?: string;
-}
 
 export const usePigPartsStore = defineStore('pigParts', () => {
   // Initialize with saved design or defaults
