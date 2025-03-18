@@ -1,7 +1,14 @@
 <!-- src/components/dashboard/PigDisplay.vue -->
 <script setup lang="ts">
 import { useRouter } from 'vue-router';
+import { ref } from 'vue';
+import { usePigPartsStore } from '@/stores/pigPartsStore';
+import PigPreview from '@/components/pig-designer/PigPreview.vue';
+
 const router = useRouter();
+
+const pigPartsStore = usePigPartsStore();
+const pigName = ref(pigPartsStore.selectedPig.name || '');
 
 const goToDesigner = () => {
   router.push({ name: 'PigDesigner' });
@@ -17,10 +24,10 @@ const goToDesigner = () => {
       >
         Edit Pig
       </button>
-      <h2 class="text-xl mb-4">Your Pig</h2>
+      <h2 class="text-xl mb-4">{{ pigName }}</h2>
     </div>
-    <div class="h-64 bg-pink-100 rounded-lg flex items-center justify-center">
-      <span class="text-6xl">🐷</span>
+    <div>
+      <PigPreview size="medium" />
     </div>
   </div>
 </template>

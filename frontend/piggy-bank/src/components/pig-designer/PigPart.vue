@@ -5,7 +5,6 @@ import type { ConnectionPoint } from '@/types/pig';
 
 const props = defineProps<{
   path: string;
-  debug?: boolean;
   x?: number;
   y?: number;
   connectionPoints: Record<string, ConnectionPoint>;

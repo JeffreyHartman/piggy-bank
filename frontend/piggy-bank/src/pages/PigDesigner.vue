@@ -8,14 +8,6 @@ import { usePigPartsStore } from '../stores/pigPartsStore';
 const pigPartsStore = usePigPartsStore();
 const pigName = ref(pigPartsStore.selectedPig.name || '');
 
-const selectedBodyPath = computed(
-  () => pigPartsStore.selectedBody?.path || ''
-);
-
-const selectedHeadPath = computed(
-  () => pigPartsStore.selectedHead?.path || ''
-);
-
 const selectedBodyId = computed({
   get: () => pigPartsStore.selectedPig.bodyId,
   set: (value: string) => pigPartsStore.selectBody(value),
@@ -50,7 +42,10 @@ function savePigDesign() {
       <div class="w-80 space-y-4">
         <!-- Name Input -->
         <div class="bg-gray-50 p-4 rounded-lg shadow-sm">
-          <label for="pigName" class="block text-sm font-medium text-gray-700 mb-2">
+          <label
+            for="pigName"
+            class="block text-sm font-medium text-gray-700 mb-2"
+          >
             Name Your Pig
           </label>
           <input
@@ -85,11 +80,10 @@ function savePigDesign() {
       </div>
 
       <!-- Preview Area -->
-      <div class="flex-1 bg-white rounded-lg shadow p-8">
-        <PigPreview
-          :bodyPath="selectedBodyPath"
-          :headPath="selectedHeadPath"
-        />
+      <div class="flex-1 rounded-lg shadow p-8 flex flex-col">
+        <div>
+          <PigPreview size="large" class="mt-16" />
+        </div>
       </div>
     </div>
   </div>
