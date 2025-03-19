@@ -1,0 +1,9 @@
+<svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Front Legs -->
+  <rect x="25" y="5" width="10" height="20" rx="5" fill="#ffbebe" stroke="#ff9999" stroke-width="1"/>
+  <rect x="35" y="5" width="10" height="17" rx="5" fill="#ffbebe" stroke="#ff9999" stroke-width="1"/>
+  
+  <!-- Back Legs -->
+  <rect x="55" y="5" width="10" height="20" rx="5" fill="#ffbebe" stroke="#ff9999" stroke-width="1"/>
+  <rect x="65" y="5" width="10" height="17" rx="5" fill="#ffbebe" stroke="#ff9999" stroke-width="1"/>
+</svg>

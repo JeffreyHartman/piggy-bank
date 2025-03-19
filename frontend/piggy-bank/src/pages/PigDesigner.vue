@@ -3,19 +3,51 @@
 import { ref, computed } from 'vue';
 import PigPartSelector from '@/components/pig-designer/PigPartSelector.vue';
 import PigPreview from '@/components/pig-designer/PigPreview.vue';
+import DebugPanel from '@/components/pig-designer/DebugPanel.vue';
 import { usePigPartsStore } from '../stores/pigPartsStore';
 
 const pigPartsStore = usePigPartsStore();
 const pigName = ref(pigPartsStore.selectedPig.name || '');
+const showDebug = ref(false);
+
+// Debug panel state
+const debugConnectionPoints = ref({
+  body: { ...(pigPartsStore.selectedBody?.connectionPoints || {}) },
+  head: { ...(pigPartsStore.selectedHead?.connectionPoints || {}) },
+  legs: { ...(pigPartsStore.selectedLegs?.connectionPoints || {}) },
+});
+
+// Update debug points when parts change
+const updateDebugPoints = () => {
+  debugConnectionPoints.value = {
+    body: { ...(pigPartsStore.selectedBody?.connectionPoints || {}) },
+    head: { ...(pigPartsStore.selectedHead?.connectionPoints || {}) },
+    legs: { ...(pigPartsStore.selectedLegs?.connectionPoints || {}) },
+  };
+};
 
 const selectedBodyId = computed({
   get: () => pigPartsStore.selectedPig.bodyId,
-  set: (value: string) => pigPartsStore.selectBody(value),
+  set: (value: string) => {
+    pigPartsStore.selectBody(value);
+    updateDebugPoints();
+  },
 });
 
 const selectedHeadId = computed({
   get: () => pigPartsStore.selectedPig.headId,
-  set: (value: string) => pigPartsStore.selectHead(value),
+  set: (value: string) => {
+    pigPartsStore.selectHead(value);
+    updateDebugPoints();
+  },
+});
+
+const selectedLegsId = computed({
+  get: () => pigPartsStore.selectedPig.legsId,
+  set: (value: string) => {
+    pigPartsStore.selectLegs(value);
+    updateDebugPoints();
+  },
 });
 
 function savePigDesign() {
@@ -35,7 +67,15 @@ function savePigDesign() {
 
 <template>
   <div class="flex-gap-8">
-    <h1 class="text-2xl mb-8">Pig Designer</h1>
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-2xl">Pig Designer</h1>
+      <button
+        @click="showDebug = !showDebug"
+        class="px-3 py-1 text-sm bg-gray-200 hover:bg-gray-300 rounded"
+      >
+        {{ showDebug ? 'Hide Debug' : 'Show Debug' }}
+      </button>
+    </div>
 
     <div class="flex flex-wrap gap-8">
       <!-- Controls Panel-->
@@ -67,6 +107,11 @@ function savePigDesign() {
           :parts="pigPartsStore.heads"
           v-model="selectedHeadId"
         />
+        <PigPartSelector
+          partType="Legs"
+          :parts="pigPartsStore.legs"
+          v-model="selectedLegsId"
+        />
 
         <!-- Save Button -->
         <div class="mt-8">
@@ -82,8 +127,20 @@ function savePigDesign() {
       <!-- Preview Area -->
       <div class="flex-1 rounded-lg shadow p-8 flex flex-col">
         <div>
-          <PigPreview size="large" class="mt-16" />
+          <PigPreview
+            size="large"
+            class="mt-16"
+            :debug="showDebug"
+            :debugPoints="debugConnectionPoints"
+          />
         </div>
+
+        <!-- Debug Panel -->
+        <DebugPanel
+          v-if="showDebug"
+          class="mt-8"
+          v-model:debugPoints="debugConnectionPoints"
+        />
       </div>
     </div>
   </div>

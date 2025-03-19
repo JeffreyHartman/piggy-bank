@@ -9,18 +9,22 @@ const STORAGE_KEY = 'savedPigDesign';
 export const usePigPartsStore = defineStore('pigParts', () => {
   // Initialize with saved design or defaults
   const savedDesign = loadSavedDesign();
-  
+
   // All available pig parts
   const bodies = ref<PigPart[]>(partsData.bodies);
   const heads = ref<PigPart[]>(partsData.heads);
   const ears = ref<PigPart[]>(partsData.ears);
+  const legs = ref<PigPart[]>(partsData.legs);
   const accessories = ref<PigPart[]>(partsData.accessories);
 
   // Currently selected pig configuration
-  const selectedPig = ref<UserPig>(savedDesign || {
-    bodyId: bodies.value[0]?.id || '',
-    headId: heads.value[0]?.id || '',
-  });
+  const selectedPig = ref<UserPig>(
+    savedDesign || {
+      bodyId: bodies.value[0]?.id || '',
+      headId: heads.value[0]?.id || '',
+      legsId: legs.value[0]?.id || '',
+    }
+  );
 
   /**
    * Loads pig from local storage
@@ -46,9 +50,9 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     const pigDesign: UserPig = {
       ...selectedPig.value,
       name,
-      lastSaved: new Date().toISOString()
+      lastSaved: new Date().toISOString(),
     };
-    
+
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(pigDesign));
       selectedPig.value = pigDesign;
@@ -74,6 +78,12 @@ export const usePigPartsStore = defineStore('pigParts', () => {
       : undefined
   );
 
+  const selectedLegs = computed(() =>
+    selectedPig.value.legsId
+      ? legs.value.find((part) => part.id === selectedPig.value.legsId)
+      : undefined
+  );
+
   // Functions to update selections
   function selectBody(bodyId: string) {
     if (bodies.value.some((body) => body.id === bodyId)) {
@@ -93,11 +103,18 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     }
   }
 
+  function selectLegs(legsId: string) {
+    if (legs.value.some((leg) => leg.id === legsId)) {
+      selectedPig.value.legsId = legsId;
+    }
+  }
+
   return {
     // All parts
     bodies,
     heads,
     ears,
+    legs,
     accessories,
 
     // Selected parts
@@ -105,11 +122,13 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     selectedBody,
     selectedHead,
     selectedEars,
+    selectedLegs,
 
     // Actions
     selectBody,
     selectHead,
     selectEars,
+    selectLegs,
     savePigDesign,
     loadSavedDesign,
   };

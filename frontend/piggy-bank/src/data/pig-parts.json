@@ -5,7 +5,8 @@
       "name": "Default Body",
       "path": "/src/assets/pig-parts/bodies/default.svg",
       "connectionPoints": {
-        "head": { "x": 70, "y": 40 }
+        "head": { "x": 70, "y": 40 },
+        "legs": { "x": 50, "y": 100 }
       },
       "enabled": true
     }
@@ -76,5 +77,43 @@
     }
   ],
   "ears": [],
+  "legs": [
+    {
+      "id": "standard",
+      "name": "Standard Legs",
+      "path": "/src/assets/pig-parts/legs/standard.svg",
+      "connectionPoints": {
+        "body": { "x": 50, "y": 60 }
+      },
+      "enabled": true
+    },
+    {
+      "id": "boots",
+      "name": "Boots",
+      "path": "/src/assets/pig-parts/legs/boots.svg",
+      "connectionPoints": {
+        "body": { "x": 50, "y": 60 }
+      },
+      "enabled": true
+    },
+    {
+      "id": "socks",
+      "name": "Socks",
+      "path": "/src/assets/pig-parts/legs/socks.svg",
+      "connectionPoints": {
+        "body": { "x": 50, "y": 60 }
+      },
+      "enabled": true
+    },
+    {
+      "id": "robot",
+      "name": "Robot Legs",
+      "path": "/src/assets/pig-parts/legs/robot.svg",
+      "connectionPoints": {
+        "body": { "x": 50, "y": 60 }
+      },
+      "enabled": true
+    }
+  ],
   "accessories": []
 }
