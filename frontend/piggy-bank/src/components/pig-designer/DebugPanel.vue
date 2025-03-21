@@ -7,6 +7,7 @@ interface DebugPoints {
   body: Record<string, ConnectionPoint>;
   head: Record<string, ConnectionPoint>;
   legs: Record<string, ConnectionPoint>;
+  tail: Record<string, ConnectionPoint>;
 }
 
 const props = defineProps<{
@@ -22,6 +23,7 @@ const localPoints = ref<DebugPoints>({
   body: { ...props.debugPoints.body },
   head: { ...props.debugPoints.head },
   legs: { ...props.debugPoints.legs },
+  tail: { ...props.debugPoints.tail },
 });
 
 // Watch for changes from parent
@@ -32,6 +34,7 @@ watch(
       body: { ...newPoints.body },
       head: { ...newPoints.head },
       legs: { ...newPoints.legs },
+      tail: { ...newPoints.tail },
     };
   },
   { deep: true }
@@ -39,7 +42,7 @@ watch(
 
 // Helper function to adjust connection points
 function adjustPoint(
-  part: 'body' | 'head' | 'legs',
+  part: 'body' | 'head' | 'legs' | 'tail',
   point: string,
   axis: 'x' | 'y',
   amount: number
@@ -52,7 +55,7 @@ function adjustPoint(
 
 // Update point with direct input value
 function updatePointValue(
-  part: 'body' | 'head' | 'legs',
+  part: 'body' | 'head' | 'legs' | 'tail',
   point: string,
   axis: 'x' | 'y',
   value: string
@@ -74,6 +77,7 @@ function emitUpdate() {
     body: { ...localPoints.value.body },
     head: { ...localPoints.value.head },
     legs: { ...localPoints.value.legs },
+    tail: { ...localPoints.value.tail },
   });
 }
 </script>
@@ -283,6 +287,76 @@ function emitUpdate() {
             />
             <button
               @click="adjustPoint('legs', name as string, 'y', 1)"
+              class="px-2 text-xs bg-gray-200 rounded-r"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tail Connection Points -->
+    <div v-if="localPoints.tail" class="mb-4">
+      <h4 class="font-medium text-sm mb-2">Tail Points</h4>
+      <div
+        v-for="(point, name) in localPoints.tail"
+        :key="`tail-${name}`"
+        class="mb-2"
+      >
+        <div class="flex items-center">
+          <span class="w-16 text-sm">{{ name }}:</span>
+          <div class="flex items-center mr-4">
+            <span class="mr-1 text-sm">X:</span>
+            <button
+              @click="adjustPoint('tail', name as string, 'x', -1)"
+              class="px-2 text-xs bg-gray-200 rounded-l"
+            >
+              -
+            </button>
+            <input
+              type="number"
+              :value="point.x"
+              @change="
+                updatePointValue(
+                  'tail',
+                  name as string,
+                  'x',
+                  ($event.target as HTMLInputElement).value
+                )
+              "
+              class="w-14 text-center border-y border-gray-200 py-0.5 text-xs"
+            />
+            <button
+              @click="adjustPoint('tail', name as string, 'x', 1)"
+              class="px-2 text-xs bg-gray-200 rounded-r"
+            >
+              +
+            </button>
+          </div>
+          <div class="flex items-center">
+            <span class="mr-1 text-sm">Y:</span>
+            <button
+              @click="adjustPoint('tail', name as string, 'y', -1)"
+              class="px-2 text-xs bg-gray-200 rounded-l"
+            >
+              -
+            </button>
+            <input
+              type="number"
+              :value="point.y"
+              @change="
+                updatePointValue(
+                  'tail',
+                  name as string,
+                  'y',
+                  ($event.target as HTMLInputElement).value
+                )
+              "
+              class="w-14 text-center border-y border-gray-200 py-0.5 text-xs"
+            />
+            <button
+              @click="adjustPoint('tail', name as string, 'y', 1)"
               class="px-2 text-xs bg-gray-200 rounded-r"
             >
               +

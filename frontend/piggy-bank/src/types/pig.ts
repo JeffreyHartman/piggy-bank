@@ -20,6 +20,7 @@ export interface UserPig {
   headId: string;
   earsId?: string;
   legsId: string;
+  tailId: string;
   accessoriesIds?: string[];
   name?: string;
   lastSaved?: string;

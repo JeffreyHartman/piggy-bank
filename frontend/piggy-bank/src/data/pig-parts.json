@@ -6,7 +6,8 @@
       "path": "/src/assets/pig-parts/bodies/default.svg",
       "connectionPoints": {
         "head": { "x": 70, "y": 40 },
-        "legs": { "x": 50, "y": 100 }
+        "legs": { "x": 50, "y": 100 },
+        "tail": { "x": 10, "y": 30 }
       },
       "enabled": true
     }
@@ -109,6 +110,17 @@
       "id": "robot",
       "name": "Robot Legs",
       "path": "/src/assets/pig-parts/legs/robot.svg",
+      "connectionPoints": {
+        "body": { "x": 50, "y": 60 }
+      },
+      "enabled": true
+    }
+  ],
+  "tails": [
+    {
+      "id": "curly",
+      "name": "Curly Tail",
+      "path": "/src/assets/pig-parts/tails/curly.svg",
       "connectionPoints": {
         "body": { "x": 50, "y": 60 }
       },

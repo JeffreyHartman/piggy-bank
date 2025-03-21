@@ -15,6 +15,7 @@ const debugConnectionPoints = ref({
   body: { ...(pigPartsStore.selectedBody?.connectionPoints || {}) },
   head: { ...(pigPartsStore.selectedHead?.connectionPoints || {}) },
   legs: { ...(pigPartsStore.selectedLegs?.connectionPoints || {}) },
+  tail: { ...(pigPartsStore.selectedTail?.connectionPoints || {}) },
 });
 
 // Update debug points when parts change
@@ -23,6 +24,7 @@ const updateDebugPoints = () => {
     body: { ...(pigPartsStore.selectedBody?.connectionPoints || {}) },
     head: { ...(pigPartsStore.selectedHead?.connectionPoints || {}) },
     legs: { ...(pigPartsStore.selectedLegs?.connectionPoints || {}) },
+    tail: { ...(pigPartsStore.selectedTail?.connectionPoints || {}) },
   };
 };
 
@@ -49,6 +51,15 @@ const selectedLegsId = computed({
     updateDebugPoints();
   },
 });
+console.log('selectedLegsId' + selectedLegsId.value);
+const selectedTailId = computed({
+  get: () => pigPartsStore.selectedPig.tailId,
+  set: (value: string) => {
+    pigPartsStore.selectTail(value);
+    updateDebugPoints();
+  },
+});
+console.log('selectedTailId' + selectedTailId.value);
 
 function savePigDesign() {
   try {
@@ -112,6 +123,11 @@ function savePigDesign() {
           :parts="pigPartsStore.legs"
           v-model="selectedLegsId"
         />
+        <!-- <PigPartSelector
+          partType="Tail"
+          :parts="pigPartsStore.tails"
+          v-model="selectedTailId"
+        /> -->
 
         <!-- Save Button -->
         <div class="mt-8">

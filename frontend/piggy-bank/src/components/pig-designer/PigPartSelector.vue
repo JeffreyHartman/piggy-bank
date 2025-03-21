@@ -9,6 +9,8 @@ const props = defineProps<{
   modelValue: string;
 }>();
 
+console.log(`${props.partType} parts:`, props.parts);
+
 const isExpanded = ref(false);
 const enabledParts = computed(() =>
   props.parts.filter((part) => part.enabled !== false)

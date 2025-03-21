@@ -27,6 +27,7 @@ const pigPartsStore = usePigPartsStore();
 const bodyRef = ref(null);
 const headRef = ref(null);
 const legsRef = ref(null);
+const tailRef = ref(null);
 
 const pigTransform = computed(() => {
   switch (props.size) {
@@ -98,6 +99,22 @@ const legsPosition = computed(() => {
     y: bodyLegsPoint.y - legsBodyPoint.y,
   };
 });
+
+const tailPath = computed(() => pigPartsStore.selectedTail?.path || '');
+const tailPosition = computed(() => {
+  const bodyConnectionPoint = pigPartsStore.selectedBody?.connectionPoints
+    ?.tail || { x: 0, y: 0 };
+  const tailConnectionPoint = pigPartsStore.selectedTail?.connectionPoints
+    ?.body || { x: 0, y: 0 };
+
+  return {
+    x: bodyConnectionPoint.x - tailConnectionPoint.x,
+    y: bodyConnectionPoint.y - tailConnectionPoint.y,
+  };
+});
+const tailConnectionPoints = computed(
+  () => pigPartsStore.selectedTail?.connectionPoints || {}
+);
 </script>
 
 <template>
@@ -138,6 +155,16 @@ const legsPosition = computed(() => {
             :key="'body-' + bodyPath"
             class="pig-body"
           />
+          <!-- <PigPart
+            v-if="tailPath"
+            :path="tailPath"
+            :x="tailPosition.x"
+            :y="tailPosition.y"
+            :connectionPoints="tailConnectionPoints"
+            ref="tailRef"
+            :key="'tail-' + tailPath"
+            class="pig-tail"
+          /> -->
           <PigPart
             v-if="headPath"
             :path="headPath"
@@ -194,6 +221,23 @@ const legsPosition = computed(() => {
                 :cy="point.y"
                 r="2"
                 fill="green"
+                stroke="white"
+                stroke-width="0.5"
+              />
+            </g>
+
+            <!-- Tail connection points -->
+            <g
+              v-if="debugPoints.tail"
+              :transform="`translate(${tailPosition.x}, ${tailPosition.y})`"
+            >
+              <circle
+                v-for="(point, name) in debugPoints.tail"
+                :key="'debug-tail-' + name"
+                :cx="point.x"
+                :cy="point.y"
+                r="2"
+                fill="purple"
                 stroke="white"
                 stroke-width="0.5"
               />
