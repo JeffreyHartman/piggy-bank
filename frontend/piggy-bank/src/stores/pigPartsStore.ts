@@ -12,21 +12,13 @@ export const usePigPartsStore = defineStore('pigParts', () => {
 
   // All available pig parts
   const bodies = ref<PigPart[]>(partsData.bodies);
-  const heads = ref<PigPart[]>(partsData.heads);
-  const ears = ref<PigPart[]>(partsData.ears);
-  const legs = ref<PigPart[]>(partsData.legs);
+
   const faceProps = ref<PigPart[]>(partsData.faceProps);
-  const tails = ref<PigPart[]>(partsData.tails);
-  console.log('tails:' + tails.value);
-  console.log('Available tails:', tails.value);
-  console.log('First tail ID:', tails.value[0]?.id);
+
   // Currently selected pig configuration
   const selectedPig = ref<UserPig>(
     savedDesign || {
       bodyId: bodies.value[0]?.id || '',
-      headId: heads.value[0]?.id || '',
-      legsId: legs.value[0]?.id || '',
-      tailId: tails.value[0]?.id || '',
       facePropId: '',
     }
   );
@@ -47,10 +39,6 @@ export const usePigPartsStore = defineStore('pigParts', () => {
       // Ensure all required properties exist
       return {
         bodyId: parsedDesign.bodyId || bodies.value[0]?.id || '',
-        headId: parsedDesign.headId || heads.value[0]?.id || '',
-        legsId: parsedDesign.legsId || legs.value[0]?.id || '',
-        tailId: parsedDesign.tailId || tails.value[0]?.id || '',
-        earsId: parsedDesign.earsId,
         facePropId: parsedDesign.facePropId,
         name: parsedDesign.name,
         lastSaved: parsedDesign.lastSaved,
@@ -88,26 +76,6 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     bodies.value.find((part) => part.id === selectedPig.value.bodyId)
   );
 
-  const selectedHead = computed(() =>
-    heads.value.find((part) => part.id === selectedPig.value.headId)
-  );
-
-  const selectedEars = computed(() =>
-    selectedPig.value.earsId
-      ? ears.value.find((part) => part.id === selectedPig.value.earsId)
-      : undefined
-  );
-
-  const selectedLegs = computed(() =>
-    selectedPig.value.legsId
-      ? legs.value.find((part) => part.id === selectedPig.value.legsId)
-      : undefined
-  );
-
-  const selectedTail = computed(() =>
-    tails.value.find((part) => part.id === selectedPig.value.tailId)
-  );
-
   const selectedFaceProp = computed(() =>
     faceProps.value.find((part) => part.id === selectedPig.value.facePropId)
   );
@@ -116,30 +84,6 @@ export const usePigPartsStore = defineStore('pigParts', () => {
   function selectBody(bodyId: string) {
     if (bodies.value.some((body) => body.id === bodyId)) {
       selectedPig.value.bodyId = bodyId;
-    }
-  }
-
-  function selectHead(headId: string) {
-    if (heads.value.some((head) => head.id === headId)) {
-      selectedPig.value.headId = headId;
-    }
-  }
-
-  function selectEars(earsId: string) {
-    if (ears.value.some((ear) => ear.id === earsId)) {
-      selectedPig.value.earsId = earsId;
-    }
-  }
-
-  function selectLegs(legsId: string) {
-    if (legs.value.some((leg) => leg.id === legsId)) {
-      selectedPig.value.legsId = legsId;
-    }
-  }
-
-  function selectTail(tailId: string) {
-    if (tails.value.some((tail) => tail.id === tailId)) {
-      selectedPig.value.tailId = tailId;
     }
   }
 
@@ -154,27 +98,15 @@ export const usePigPartsStore = defineStore('pigParts', () => {
   return {
     // All parts
     bodies,
-    heads,
-    ears,
-    legs,
     faceProps,
-    tails,
 
     // Selected parts
     selectedPig,
     selectedBody,
-    selectedHead,
-    selectedEars,
-    selectedLegs,
-    selectedTail,
     selectedFaceProp,
 
     // Actions
     selectBody,
-    selectHead,
-    selectEars,
-    selectLegs,
-    selectTail,
     selectFaceProp,
     savePigDesign,
     loadSavedDesign,

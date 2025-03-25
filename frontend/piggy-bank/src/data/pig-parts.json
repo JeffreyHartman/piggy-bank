@@ -4,126 +4,6 @@
       "id": "default",
       "name": "Default Body",
       "path": "/src/assets/Pig.svg",
-      "connectionPoints": {
-        "head": { "x": 70, "y": 40 },
-        "legs": { "x": 50, "y": 100 },
-        "tail": { "x": 10, "y": 30 }
-      },
-      "enabled": true
-    }
-  ],
-  "heads": [
-    {
-      "id": "round",
-      "name": "Round Head",
-      "path": "/src/assets/pig-parts/heads/round.svg",
-      "connectionPoints": {
-        "body": { "x": 20, "y": 60 }
-      },
-      "enabled": true
-    },
-    {
-      "id": "oval",
-      "name": "Oval Head",
-      "path": "/src/assets/pig-parts/heads/oval.svg",
-      "connectionPoints": {
-        "body": { "x": 25, "y": 65 }
-      },
-      "enabled": true
-    },
-    {
-      "id": "happy",
-      "name": "Happy Head",
-      "path": "/src/assets/pig-parts/heads/happy.svg",
-      "connectionPoints": {
-        "body": { "x": 20, "y": 60 }
-      },
-      "enabled": true
-    },
-    {
-      "id": "sad",
-      "name": "Sad Head",
-      "path": "/src/assets/pig-parts/heads/sad.svg",
-      "connectionPoints": {
-        "body": { "x": 20, "y": 60 }
-      },
-      "enabled": true
-    },
-    {
-      "id": "grumpy",
-      "name": "Grumpy Head",
-      "path": "/src/assets/pig-parts/heads/grumpy.svg",
-      "connectionPoints": {
-        "body": { "x": 20, "y": 60 }
-      },
-      "enabled": true
-    },
-    {
-      "id": "vampire",
-      "name": "Vampire Head",
-      "path": "/src/assets/pig-parts/heads/vampire.svg",
-      "connectionPoints": {
-        "body": { "x": 20, "y": 60 }
-      },
-      "enabled": false
-    },
-    {
-      "id": "robot",
-      "name": "Robot Head",
-      "path": "/src/assets/pig-parts/heads/robot.svg",
-      "connectionPoints": {
-        "body": { "x": 20, "y": 60 }
-      },
-      "enabled": true
-    }
-  ],
-  "ears": [],
-  "legs": [
-    {
-      "id": "standard",
-      "name": "Standard Legs",
-      "path": "/src/assets/pig-parts/legs/standard.svg",
-      "connectionPoints": {
-        "body": { "x": 50, "y": 60 }
-      },
-      "enabled": true
-    },
-    {
-      "id": "boots",
-      "name": "Boots",
-      "path": "/src/assets/pig-parts/legs/boots.svg",
-      "connectionPoints": {
-        "body": { "x": 50, "y": 60 }
-      },
-      "enabled": true
-    },
-    {
-      "id": "socks",
-      "name": "Socks",
-      "path": "/src/assets/pig-parts/legs/socks.svg",
-      "connectionPoints": {
-        "body": { "x": 50, "y": 60 }
-      },
-      "enabled": true
-    },
-    {
-      "id": "robot",
-      "name": "Robot Legs",
-      "path": "/src/assets/pig-parts/legs/robot.svg",
-      "connectionPoints": {
-        "body": { "x": 50, "y": 60 }
-      },
-      "enabled": true
-    }
-  ],
-  "tails": [
-    {
-      "id": "curly",
-      "name": "Curly Tail",
-      "path": "/src/assets/pig-parts/tails/curly.svg",
-      "connectionPoints": {
-        "body": { "x": 50, "y": 60 }
-      },
       "enabled": true
     }
   ],
@@ -132,18 +12,13 @@
       "id": "sunglasses",
       "name": "Sunglasses",
       "path": "/src/assets/pig-parts/props/face/Sunglasses.svg",
-      "connectionPoints": {
-        "head": { "x": 30, "y": 30 }
-      },
+
       "enabled": true
     },
     {
       "id": "glasses",
       "name": "Glasses",
       "path": "/src/assets/pig-parts/props/face/Prescription01.svg",
-      "connectionPoints": {
-        "head": { "x": 30, "y": 30 }
-      },
       "enabled": true
     }
   ]

@@ -64,11 +64,6 @@ const pigData = computed(() => {
   }
   return {
     bodyPath: pigPartsStore.selectedBody?.path || '',
-    headPath: pigPartsStore.selectedHead?.path || '',
-    legsPath: pigPartsStore.selectedLegs?.path || '',
-    bodyConnectionPoints: pigPartsStore.selectedBody?.connectionPoints || {},
-    headConnectionPoints: pigPartsStore.selectedHead?.connectionPoints || {},
-    legsConnectionPoints: pigPartsStore.selectedLegs?.connectionPoints || {},
   };
 });
 
