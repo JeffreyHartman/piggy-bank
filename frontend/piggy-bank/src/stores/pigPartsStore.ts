@@ -27,7 +27,7 @@ export const usePigPartsStore = defineStore('pigParts', () => {
       headId: heads.value[0]?.id || '',
       legsId: legs.value[0]?.id || '',
       tailId: tails.value[0]?.id || '',
-      facePropId: faceProps.value[0]?.id || '',
+      facePropId: '',
     }
   );
 
@@ -144,9 +144,11 @@ export const usePigPartsStore = defineStore('pigParts', () => {
   }
 
   function selectFaceProp(facePropId: string) {
-    if (faceProps.value.some((faceProp) => faceProp.id === facePropId)) {
-      selectedPig.value.facePropId = facePropId;
-    }
+    console.log('Store: Selecting face prop with ID:', facePropId);
+    console.log('Current facePropId:', selectedPig.value.facePropId);
+
+    selectedPig.value.facePropId = facePropId;
+    console.log('Updated facePropId:', selectedPig.value.facePropId);
   }
 
   return {

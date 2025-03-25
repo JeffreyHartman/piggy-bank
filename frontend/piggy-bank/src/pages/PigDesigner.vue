@@ -11,6 +11,7 @@ const pigName = ref(pigPartsStore.selectedPig.name || '');
 const selectedFacePropId = computed({
   get: () => pigPartsStore.selectedPig.facePropId || '',
   set: (value: string) => {
+    console.log('PigDesigner: Setting facePropId to:', value);
     pigPartsStore.selectFaceProp(value);
   },
 });
@@ -60,6 +61,7 @@ function savePigDesign() {
           partType="Glasses"
           :parts="pigPartsStore.faceProps"
           v-model="selectedFacePropId"
+          :allowNone="true"
         />
 
         <!-- Save Button -->

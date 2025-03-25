@@ -102,12 +102,14 @@ const bodyPath = computed(() => pigData.value?.bodyPath || '');
             class="pig-body"
           />
 
-          <PigPart
-            v-if="pigPartsStore.selectedFaceProp?.path"
-            :path="pigPartsStore.selectedFaceProp.path"
-            :key="'faceProp-' + pigPartsStore.selectedFaceProp.path"
-            class="pig-face-prop"
-          />
+          <g transform="translate(40, 280) scale(3.2)">
+            <PigPart
+              v-if="pigPartsStore.selectedFaceProp?.path"
+              :path="pigPartsStore.selectedFaceProp.path"
+              :key="'faceProp-' + pigPartsStore.selectedFaceProp.path"
+              class="pig-face-prop"
+            />
+          </g>
         </g>
       </svg>
     </div>
