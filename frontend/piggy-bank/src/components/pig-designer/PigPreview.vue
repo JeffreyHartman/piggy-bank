@@ -25,11 +25,24 @@ const props = defineProps({
 
 const pigPartsStore = usePigPartsStore();
 const bodyRef = ref(null);
-const headRef = ref(null);
-const legsRef = ref(null);
-const tailRef = ref(null);
 
 const pigTransform = computed(() => {
+  // TODO: determine if we really need these different sizes, as the svg should constrain itself to the parent
+  if (bodyPath.value.includes('Pig.svg')) {
+    switch (props.size) {
+      case 'small':
+        return 'translate(50, 50) scale(0.15)';
+      case 'medium':
+        return 'translate(0, 0) scale(0.25)';
+      case 'large':
+        return 'translate(0, 0) scale(0.25)';
+      default:
+        return 'translate(0, 0) scale(0.25)';
+    }
+  }
+
+  // Original transform for modular parts
+  // TODO: can remove this if all the old modular parts are removed (head, legs, etc.)
   switch (props.size) {
     case 'small':
       return 'translate(0, 30) scale(1.0)';
@@ -61,60 +74,6 @@ const pigData = computed(() => {
 
 // Extract paths and connection points
 const bodyPath = computed(() => pigData.value?.bodyPath || '');
-const headPath = computed(() => pigData.value?.headPath || '');
-const legsPath = computed(() => pigData.value?.legsPath || '');
-const bodyConnectionPoints = computed(
-  () => pigData.value?.bodyConnectionPoints || {}
-);
-const headConnectionPoints = computed(
-  () => pigData.value?.headConnectionPoints || {}
-);
-const legsConnectionPoints = computed(
-  () => pigData.value?.legsConnectionPoints || {}
-);
-
-// Calculate head position based on connection points
-const headPosition = computed(() => {
-  if (!bodyConnectionPoints.value.head || !headConnectionPoints.value.body)
-    return { x: 0, y: 0 };
-
-  const bodyHeadPoint = bodyConnectionPoints.value.head;
-  const headBodyPoint = headConnectionPoints.value.body;
-
-  return {
-    x: bodyHeadPoint.x - headBodyPoint.x,
-    y: bodyHeadPoint.y - headBodyPoint.y,
-  };
-});
-
-const legsPosition = computed(() => {
-  if (!bodyConnectionPoints.value.legs || !legsConnectionPoints.value.body)
-    return { x: 0, y: 0 };
-
-  const bodyLegsPoint = bodyConnectionPoints.value.legs;
-  const legsBodyPoint = legsConnectionPoints.value.body;
-
-  return {
-    x: bodyLegsPoint.x - legsBodyPoint.x,
-    y: bodyLegsPoint.y - legsBodyPoint.y,
-  };
-});
-
-const tailPath = computed(() => pigPartsStore.selectedTail?.path || '');
-const tailPosition = computed(() => {
-  const bodyConnectionPoint = pigPartsStore.selectedBody?.connectionPoints
-    ?.tail || { x: 0, y: 0 };
-  const tailConnectionPoint = pigPartsStore.selectedTail?.connectionPoints
-    ?.body || { x: 0, y: 0 };
-
-  return {
-    x: bodyConnectionPoint.x - tailConnectionPoint.x,
-    y: bodyConnectionPoint.y - tailConnectionPoint.y,
-  };
-});
-const tailConnectionPoints = computed(
-  () => pigPartsStore.selectedTail?.connectionPoints || {}
-);
 </script>
 
 <template>
@@ -134,115 +93,21 @@ const tailConnectionPoints = computed(
         class="w-full h-full"
         preserveAspectRatio="xMidYMid meet"
       >
-        <!-- Pig parts are positioned relative to this container -->
         <g id="pig-container" :transform="pigTransform">
-          <!-- Order is important so that elements will render on top of each other correctly -->
-          <PigPart
-            v-if="legsPath"
-            :path="legsPath"
-            :x="legsPosition.x"
-            :y="legsPosition.y"
-            :connectionPoints="legsConnectionPoints"
-            ref="legsRef"
-            :key="'legs-' + legsPath"
-            class="pig-legs"
-          />
           <PigPart
             v-if="bodyPath"
             :path="bodyPath"
-            :connectionPoints="bodyConnectionPoints"
             ref="bodyRef"
             :key="'body-' + bodyPath"
             class="pig-body"
           />
-          <!-- <PigPart
-            v-if="tailPath"
-            :path="tailPath"
-            :x="tailPosition.x"
-            :y="tailPosition.y"
-            :connectionPoints="tailConnectionPoints"
-            ref="tailRef"
-            :key="'tail-' + tailPath"
-            class="pig-tail"
-          /> -->
+
           <PigPart
-            v-if="headPath"
-            :path="headPath"
-            :x="headPosition.x"
-            :y="headPosition.y"
-            :connectionPoints="headConnectionPoints"
-            ref="headRef"
-            :key="'head-' + headPath"
-            class="pig-head"
+            v-if="pigPartsStore.selectedFaceProp?.path"
+            :path="pigPartsStore.selectedFaceProp.path"
+            :key="'faceProp-' + pigPartsStore.selectedFaceProp.path"
+            class="pig-face-prop"
           />
-
-          <!-- Debug Connection Points -->
-          <g v-if="debug">
-            <!-- Body connection points -->
-            <g v-if="debugPoints.body">
-              <circle
-                v-for="(point, name) in debugPoints.body"
-                :key="'debug-body-' + name"
-                :cx="point.x"
-                :cy="point.y"
-                r="2"
-                fill="blue"
-                stroke="white"
-                stroke-width="0.5"
-              />
-            </g>
-
-            <!-- Head connection points -->
-            <g
-              v-if="debugPoints.head"
-              :transform="`translate(${headPosition.x}, ${headPosition.y})`"
-            >
-              <circle
-                v-for="(point, name) in debugPoints.head"
-                :key="'debug-head-' + name"
-                :cx="point.x"
-                :cy="point.y"
-                r="2"
-                fill="red"
-                stroke="white"
-                stroke-width="0.5"
-              />
-            </g>
-
-            <!-- Legs connection points -->
-            <g
-              v-if="debugPoints.legs"
-              :transform="`translate(${legsPosition.x}, ${legsPosition.y})`"
-            >
-              <circle
-                v-for="(point, name) in debugPoints.legs"
-                :key="'debug-legs-' + name"
-                :cx="point.x"
-                :cy="point.y"
-                r="2"
-                fill="green"
-                stroke="white"
-                stroke-width="0.5"
-              />
-            </g>
-
-            <!-- Tail connection points -->
-            <g
-              v-if="debugPoints.tail"
-              :transform="`translate(${tailPosition.x}, ${tailPosition.y})`"
-            >
-              <circle
-                v-for="(point, name) in debugPoints.tail"
-                :key="'debug-tail-' + name"
-                :cx="point.x"
-                :cy="point.y"
-                r="2"
-                fill="purple"
-                stroke="white"
-                stroke-width="0.5"
-              />
-            </g>
-          </g>
         </g>
       </svg>
     </div>

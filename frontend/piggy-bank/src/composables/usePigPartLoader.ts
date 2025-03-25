@@ -20,12 +20,11 @@ export function usePigPartLoader(path: string) {
       if (!response.ok) {
         throw new Error(`Failed to load SVG: ${response.statusText}`);
       }
-      
+
       const text = await response.text();
       // Extract the SVG content without the outer <svg> tag
       const svgMatch = text.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
       svgContent.value = svgMatch ? svgMatch[1] : text;
-      
     } catch (err) {
       error.value = err instanceof Error ? err : new Error(String(err));
       console.error('Error loading SVG:', err);
@@ -40,6 +39,6 @@ export function usePigPartLoader(path: string) {
   return {
     svgContent,
     isLoading,
-    error
+    error,
   };
 }

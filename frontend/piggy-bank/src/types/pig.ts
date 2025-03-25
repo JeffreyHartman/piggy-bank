@@ -17,11 +17,11 @@ export interface PigPart {
 
 export interface UserPig {
   bodyId: string;
-  headId: string;
+  headId?: string;
   earsId?: string;
-  legsId: string;
-  tailId: string;
-  accessoriesIds?: string[];
+  legsId?: string;
+  tailId?: string;
+  facePropId: string;
   name?: string;
   lastSaved?: string;
 }

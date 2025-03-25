@@ -3,7 +3,7 @@
     {
       "id": "default",
       "name": "Default Body",
-      "path": "/src/assets/pig-parts/bodies/default.svg",
+      "path": "/src/assets/Pig.svg",
       "connectionPoints": {
         "head": { "x": 70, "y": 40 },
         "legs": { "x": 50, "y": 100 },
@@ -127,5 +127,24 @@
       "enabled": true
     }
   ],
-  "accessories": []
+  "faceProps": [
+    {
+      "id": "sunglasses",
+      "name": "Sunglasses",
+      "path": "/src/assets/pig-parts/props/face/Sunglasses.svg",
+      "connectionPoints": {
+        "head": { "x": 30, "y": 30 }
+      },
+      "enabled": true
+    },
+    {
+      "id": "glasses",
+      "name": "Glasses",
+      "path": "/src/assets/pig-parts/props/face/Prescription01.svg",
+      "connectionPoints": {
+        "head": { "x": 30, "y": 30 }
+      },
+      "enabled": true
+    }
+  ]
 }

@@ -15,7 +15,7 @@ export const usePigPartsStore = defineStore('pigParts', () => {
   const heads = ref<PigPart[]>(partsData.heads);
   const ears = ref<PigPart[]>(partsData.ears);
   const legs = ref<PigPart[]>(partsData.legs);
-  const accessories = ref<PigPart[]>(partsData.accessories);
+  const faceProps = ref<PigPart[]>(partsData.faceProps);
   const tails = ref<PigPart[]>(partsData.tails);
   console.log('tails:' + tails.value);
   console.log('Available tails:', tails.value);
@@ -27,6 +27,7 @@ export const usePigPartsStore = defineStore('pigParts', () => {
       headId: heads.value[0]?.id || '',
       legsId: legs.value[0]?.id || '',
       tailId: tails.value[0]?.id || '',
+      facePropId: faceProps.value[0]?.id || '',
     }
   );
 
@@ -50,7 +51,7 @@ export const usePigPartsStore = defineStore('pigParts', () => {
         legsId: parsedDesign.legsId || legs.value[0]?.id || '',
         tailId: parsedDesign.tailId || tails.value[0]?.id || '',
         earsId: parsedDesign.earsId,
-        accessoriesIds: parsedDesign.accessoriesIds,
+        facePropId: parsedDesign.facePropId,
         name: parsedDesign.name,
         lastSaved: parsedDesign.lastSaved,
       };
@@ -107,6 +108,10 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     tails.value.find((part) => part.id === selectedPig.value.tailId)
   );
 
+  const selectedFaceProp = computed(() =>
+    faceProps.value.find((part) => part.id === selectedPig.value.facePropId)
+  );
+
   // Functions to update selections
   function selectBody(bodyId: string) {
     if (bodies.value.some((body) => body.id === bodyId)) {
@@ -138,13 +143,19 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     }
   }
 
+  function selectFaceProp(facePropId: string) {
+    if (faceProps.value.some((faceProp) => faceProp.id === facePropId)) {
+      selectedPig.value.facePropId = facePropId;
+    }
+  }
+
   return {
     // All parts
     bodies,
     heads,
     ears,
     legs,
-    accessories,
+    faceProps,
     tails,
 
     // Selected parts
@@ -154,6 +165,7 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     selectedEars,
     selectedLegs,
     selectedTail,
+    selectedFaceProp,
 
     // Actions
     selectBody,
@@ -161,6 +173,7 @@ export const usePigPartsStore = defineStore('pigParts', () => {
     selectEars,
     selectLegs,
     selectTail,
+    selectFaceProp,
     savePigDesign,
     loadSavedDesign,
   };

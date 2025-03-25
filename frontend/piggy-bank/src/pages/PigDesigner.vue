@@ -3,63 +3,17 @@
 import { ref, computed } from 'vue';
 import PigPartSelector from '@/components/pig-designer/PigPartSelector.vue';
 import PigPreview from '@/components/pig-designer/PigPreview.vue';
-import DebugPanel from '@/components/pig-designer/DebugPanel.vue';
 import { usePigPartsStore } from '../stores/pigPartsStore';
 
 const pigPartsStore = usePigPartsStore();
 const pigName = ref(pigPartsStore.selectedPig.name || '');
-const showDebug = ref(false);
 
-// Debug panel state
-const debugConnectionPoints = ref({
-  body: { ...(pigPartsStore.selectedBody?.connectionPoints || {}) },
-  head: { ...(pigPartsStore.selectedHead?.connectionPoints || {}) },
-  legs: { ...(pigPartsStore.selectedLegs?.connectionPoints || {}) },
-  tail: { ...(pigPartsStore.selectedTail?.connectionPoints || {}) },
-});
-
-// Update debug points when parts change
-const updateDebugPoints = () => {
-  debugConnectionPoints.value = {
-    body: { ...(pigPartsStore.selectedBody?.connectionPoints || {}) },
-    head: { ...(pigPartsStore.selectedHead?.connectionPoints || {}) },
-    legs: { ...(pigPartsStore.selectedLegs?.connectionPoints || {}) },
-    tail: { ...(pigPartsStore.selectedTail?.connectionPoints || {}) },
-  };
-};
-
-const selectedBodyId = computed({
-  get: () => pigPartsStore.selectedPig.bodyId,
+const selectedFacePropId = computed({
+  get: () => pigPartsStore.selectedPig.facePropId || '',
   set: (value: string) => {
-    pigPartsStore.selectBody(value);
-    updateDebugPoints();
+    pigPartsStore.selectFaceProp(value);
   },
 });
-
-const selectedHeadId = computed({
-  get: () => pigPartsStore.selectedPig.headId,
-  set: (value: string) => {
-    pigPartsStore.selectHead(value);
-    updateDebugPoints();
-  },
-});
-
-const selectedLegsId = computed({
-  get: () => pigPartsStore.selectedPig.legsId,
-  set: (value: string) => {
-    pigPartsStore.selectLegs(value);
-    updateDebugPoints();
-  },
-});
-console.log('selectedLegsId' + selectedLegsId.value);
-const selectedTailId = computed({
-  get: () => pigPartsStore.selectedPig.tailId,
-  set: (value: string) => {
-    pigPartsStore.selectTail(value);
-    updateDebugPoints();
-  },
-});
-console.log('selectedTailId' + selectedTailId.value);
 
 function savePigDesign() {
   try {
@@ -80,12 +34,6 @@ function savePigDesign() {
   <div class="flex-gap-8">
     <div class="flex justify-between items-center mb-8">
       <h1 class="text-2xl">Pig Designer</h1>
-      <button
-        @click="showDebug = !showDebug"
-        class="px-3 py-1 text-sm bg-gray-200 hover:bg-gray-300 rounded"
-      >
-        {{ showDebug ? 'Hide Debug' : 'Show Debug' }}
-      </button>
     </div>
 
     <div class="flex flex-wrap gap-8">
@@ -109,25 +57,10 @@ function savePigDesign() {
         </div>
 
         <PigPartSelector
-          partType="Body"
-          :parts="pigPartsStore.bodies"
-          v-model="selectedBodyId"
+          partType="Glasses"
+          :parts="pigPartsStore.faceProps"
+          v-model="selectedFacePropId"
         />
-        <PigPartSelector
-          partType="Head"
-          :parts="pigPartsStore.heads"
-          v-model="selectedHeadId"
-        />
-        <PigPartSelector
-          partType="Legs"
-          :parts="pigPartsStore.legs"
-          v-model="selectedLegsId"
-        />
-        <!-- <PigPartSelector
-          partType="Tail"
-          :parts="pigPartsStore.tails"
-          v-model="selectedTailId"
-        /> -->
 
         <!-- Save Button -->
         <div class="mt-8">
@@ -143,20 +76,8 @@ function savePigDesign() {
       <!-- Preview Area -->
       <div class="flex-1 rounded-lg shadow p-8 flex flex-col">
         <div>
-          <PigPreview
-            size="large"
-            class="mt-16"
-            :debug="showDebug"
-            :debugPoints="debugConnectionPoints"
-          />
+          <PigPreview size="large" class="mt-16" />
         </div>
-
-        <!-- Debug Panel -->
-        <DebugPanel
-          v-if="showDebug"
-          class="mt-8"
-          v-model:debugPoints="debugConnectionPoints"
-        />
       </div>
     </div>
   </div>
