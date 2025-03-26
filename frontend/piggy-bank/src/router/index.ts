@@ -1,6 +1,6 @@
 // src/router/index.ts
 import { createRouter, createWebHistory } from 'vue-router';
-import Dashboard from '@/pages/Dashboard.vue';
+import DashboardPage from '@/pages/DashboardPage.vue';
 import PigDesigner from '@/pages/PigDesigner.vue';
 import TasksAndGoals from '@/pages/TasksAndGoals.vue';
 import Leaderboard from '@/pages/Leaderboard.vue';
@@ -11,8 +11,8 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'Dashboard',
-      component: Dashboard,
+      name: 'DashboardPage',
+      component: DashboardPage,
     },
     {
       path: '/design',

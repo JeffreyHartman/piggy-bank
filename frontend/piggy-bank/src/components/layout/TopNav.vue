@@ -14,7 +14,7 @@ import { RouterLink } from 'vue-router';
       <!-- Navigation Links -->
       <div class="flex gap-6">
         <RouterLink
-          :to="{ name: 'Dashboard' }"
+          :to="{ name: 'DashboardPage' }"
           class="hover:text-blue-600 transition-colors"
           active-class="text-blue-600"
         >

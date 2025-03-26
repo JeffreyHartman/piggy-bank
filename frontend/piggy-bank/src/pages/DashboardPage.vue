@@ -1,4 +1,4 @@
-<!-- src/pages/Dashboard.vue -->
+<!-- src/pages/DashboardPage.vue -->
 <script setup lang="ts">
 import PigDisplay from '@/components/dashboard/PigDisplay.vue';
 import StatsPanel from '@/components/dashboard/StatsPanel.vue';
