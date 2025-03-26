@@ -12,13 +12,30 @@
       "id": "sunglasses",
       "name": "Sunglasses",
       "path": "/src/assets/pig-parts/props/face/Sunglasses.svg",
-
       "enabled": true
     },
     {
       "id": "glasses",
       "name": "Glasses",
       "path": "/src/assets/pig-parts/props/face/Prescription01.svg",
+      "enabled": true
+    },
+    {
+      "id": "kurt",
+      "name": "Kurt",
+      "path": "/src/assets/pig-parts/props/face/Kurt.svg",
+      "enabled": true
+    },
+    {
+      "id": "round",
+      "name": "Round",
+      "path": "/src/assets/pig-parts/props/face/Round.svg",
+      "enabled": true
+    },
+    {
+      "id": "wayfarers",
+      "name": "Wayfarers",
+      "path": "/src/assets/pig-parts/props/face/Wayfarers.svg",
       "enabled": true
     }
   ]

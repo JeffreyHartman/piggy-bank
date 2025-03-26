@@ -3,7 +3,7 @@
 import { useRouter } from 'vue-router';
 import { ref } from 'vue';
 import { usePigPartsStore } from '@/stores/pigPartsStore';
-import PigPreview from '@/components/pig-designer/PigPreview.vue';
+import UserPig from '@/components/pig-designer/UserPig.vue';
 
 const router = useRouter();
 
@@ -27,7 +27,7 @@ const goToDesigner = () => {
       <h2 class="text-xl mb-4">{{ pigName }}</h2>
     </div>
     <div>
-      <PigPreview size="medium" />
+      <UserPig size="medium" />
     </div>
   </div>
 </template>

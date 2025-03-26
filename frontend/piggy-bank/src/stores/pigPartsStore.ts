@@ -2,7 +2,7 @@
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import partsData from '../data/pig-parts.json';
-import type { PigPart, UserPig } from '@/types/pig';
+import type { PigFeature, UserPig } from '@/types/pig';
 
 const STORAGE_KEY = 'savedPigDesign';
 
@@ -11,9 +11,9 @@ export const usePigPartsStore = defineStore('pigParts', () => {
   const savedDesign = loadSavedDesign();
 
   // All available pig parts
-  const bodies = ref<PigPart[]>(partsData.bodies);
+  const bodies = ref<PigFeature[]>(partsData.bodies);
 
-  const faceProps = ref<PigPart[]>(partsData.faceProps);
+  const faceProps = ref<PigFeature[]>(partsData.faceProps);
 
   // Currently selected pig configuration
   const selectedPig = ref<UserPig>(

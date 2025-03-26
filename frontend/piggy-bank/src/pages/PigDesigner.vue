@@ -1,8 +1,8 @@
 <!-- src/pages/PigDesigner.vue -->
 <script setup lang="ts">
 import { ref, computed } from 'vue';
-import PigPartSelector from '@/components/pig-designer/PigPartSelector.vue';
-import PigPreview from '@/components/pig-designer/PigPreview.vue';
+import FeatureSelector from '@/components/pig-designer/FeatureSelector.vue';
+import UserPig from '@/components/pig-designer/UserPig.vue';
 import { usePigPartsStore } from '../stores/pigPartsStore';
 
 const pigPartsStore = usePigPartsStore();
@@ -57,7 +57,7 @@ function savePigDesign() {
           />
         </div>
 
-        <PigPartSelector
+        <FeatureSelector
           partType="Glasses"
           :parts="pigPartsStore.faceProps"
           v-model="selectedFacePropId"
@@ -78,7 +78,7 @@ function savePigDesign() {
       <!-- Preview Area -->
       <div class="flex-1 rounded-lg shadow p-8 flex flex-col">
         <div>
-          <PigPreview size="large" class="mt-16" />
+          <UserPig size="large" class="mt-16" />
         </div>
       </div>
     </div>

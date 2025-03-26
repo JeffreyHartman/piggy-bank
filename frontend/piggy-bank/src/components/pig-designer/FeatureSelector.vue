@@ -1,11 +1,11 @@
-<!-- src/components/pig-designer/PigPartSelector.vue -->
+<!-- src/components/pig-designer/FeatureSelector.vue -->
 <script setup lang="ts">
-import { computed, ref, onMounted, watch } from 'vue';
-import type { PigPart } from '@/types/pig';
+import { computed, ref } from 'vue';
+import type { PigFeature } from '@/types/pig';
 
 const props = defineProps<{
   partType: string;
-  parts: PigPart[];
+  parts: PigFeature[];
   modelValue: string;
   allowNone?: boolean;
 }>();
@@ -62,44 +62,6 @@ function selectPart(partId: string) {
 function toggleExpanded() {
   isExpanded.value = !isExpanded.value;
 }
-
-// SVG preview cache
-const svgPreviews = ref<Record<string, string>>({});
-
-// Load SVG previews for all parts
-async function loadSvgPreviews() {
-  for (const part of enabledParts.value) {
-    if (part.path && !svgPreviews.value[part.path]) {
-      try {
-        const response = await fetch(part.path);
-        if (!response.ok) {
-          console.error(`Failed to load SVG: ${response.statusText}`);
-          svgPreviews.value[part.path] = '';
-          continue;
-        }
-
-        const text = await response.text();
-        let svgContent = text;
-
-        // Extract content if it's a full SVG
-        if (text.includes('<svg')) {
-          const svgMatch = text.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
-          svgContent = svgMatch ? svgMatch[1] : text;
-        }
-
-        // Store in cache
-        svgPreviews.value[part.path] = svgContent;
-      } catch (err) {
-        console.error('Error loading SVG preview:', err);
-        svgPreviews.value[part.path] = '';
-      }
-    }
-  }
-}
-
-// Load SVG previews when component mounts or parts change
-onMounted(loadSvgPreviews);
-watch(() => props.parts, loadSvgPreviews);
 </script>
 
 <template>
@@ -140,16 +102,13 @@ watch(() => props.parts, loadSvgPreviews);
       <div
         class="w-12 h-12 bg-white rounded border flex items-center justify-center mr-3 overflow-hidden"
       >
-        <svg viewBox="0 0 100 100" class="w-10 h-10">
-          <!-- Add a centered group with appropriate scaling -->
-          <g transform="translate(10, 25) scale(0.7)">
-            <g
-              v-html="
-                selectedPart.path ? svgPreviews[selectedPart.path] || '' : ''
-              "
-            ></g>
-          </g>
-        </svg>
+        <img
+          v-if="selectedPart.path"
+          :src="selectedPart.path"
+          :alt="selectedPart.name"
+          class="w-10 h-10 object-contain"
+        />
+        <div v-else class="text-gray-400 text-xs text-center">No image</div>
       </div>
       <div class="flex-1">
         <div class="font-medium">{{ selectedPart.name }}</div>
@@ -168,12 +127,13 @@ watch(() => props.parts, loadSvgPreviews);
         <div
           class="w-12 h-12 bg-white rounded border flex items-center justify-center mr-3 overflow-hidden"
         >
-          <svg viewBox="0 0 100 100" class="w-10 h-10">
-            <!-- Add a centered group with appropriate scaling -->
-            <g transform="translate(10, 25) scale(0.7)">
-              <g v-html="part.path ? svgPreviews[part.path] || '' : ''"></g>
-            </g>
-          </svg>
+          <img
+            v-if="part.path"
+            :src="part.path"
+            :alt="part.name"
+            class="w-10 h-10 object-contain"
+          />
+          <div v-else class="text-gray-400 text-xs text-center">No image</div>
         </div>
 
         <div class="flex-1">

@@ -1,7 +1,7 @@
-// src/composables/usePigPartLoader.ts
+// src/composables/useSvgLoader.ts
 import { ref, watch } from 'vue';
 
-export function usePigPartLoader(path: string) {
+export function useSvgLoader(path: string) {
   const svgContent = ref('');
   const isLoading = ref(false);
   const error = ref<Error | null>(null);
@@ -22,9 +22,11 @@ export function usePigPartLoader(path: string) {
       }
 
       const text = await response.text();
-      // Extract the SVG content without the outer <svg> tag
+
+      // Extract the entire SVG content without the outer svg tag
       const svgMatch = text.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
-      svgContent.value = svgMatch ? svgMatch[1] : text;
+      const innerContent = svgMatch ? svgMatch[1] : text;
+      svgContent.value = innerContent;
     } catch (err) {
       error.value = err instanceof Error ? err : new Error(String(err));
       console.error('Error loading SVG:', err);

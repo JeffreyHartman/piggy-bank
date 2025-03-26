@@ -1,8 +1,8 @@
-<!-- src/components/pig-designer/PigPreview.vue -->
+<!-- src/components/pig-designer/UserPig.vue -->
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import { usePigPartsStore } from '@/stores/pigPartsStore';
-import PigPart from './PigPart.vue';
+import PigFeature from './PigFeature.vue';
 
 const props = defineProps({
   pigId: {
@@ -13,45 +13,21 @@ const props = defineProps({
     type: String,
     default: 'medium',
   },
-  debug: {
-    type: Boolean,
-    default: false,
-  },
-  debugPoints: {
-    type: Object,
-    default: () => ({}),
-  },
 });
 
 const pigPartsStore = usePigPartsStore();
 const bodyRef = ref(null);
 
 const pigTransform = computed(() => {
-  // TODO: determine if we really need these different sizes, as the svg should constrain itself to the parent
-  if (bodyPath.value.includes('Pig.svg')) {
-    switch (props.size) {
-      case 'small':
-        return 'translate(50, 50) scale(0.15)';
-      case 'medium':
-        return 'translate(0, 0) scale(0.25)';
-      case 'large':
-        return 'translate(0, 0) scale(0.25)';
-      default:
-        return 'translate(0, 0) scale(0.25)';
-    }
-  }
-
-  // Original transform for modular parts
-  // TODO: can remove this if all the old modular parts are removed (head, legs, etc.)
   switch (props.size) {
     case 'small':
-      return 'translate(0, 30) scale(1.0)';
+      return 'translate(50, 50) scale(0.15)';
     case 'medium':
-      return 'translate(0, 45) scale(1.8)';
+      return 'translate(0, 0) scale(0.25)';
     case 'large':
-      return 'translate(0, 60) scale(1.8)';
+      return 'translate(0, 0) scale(0.25)';
     default:
-      return 'translate(0, 45) scale(1.4)';
+      return 'translate(0, 0) scale(0.25)';
   }
 });
 
@@ -89,7 +65,7 @@ const bodyPath = computed(() => pigData.value?.bodyPath || '');
         preserveAspectRatio="xMidYMid meet"
       >
         <g id="pig-container" :transform="pigTransform">
-          <PigPart
+          <PigFeature
             v-if="bodyPath"
             :path="bodyPath"
             ref="bodyRef"
@@ -97,14 +73,15 @@ const bodyPath = computed(() => pigData.value?.bodyPath || '');
             class="pig-body"
           />
 
-          <g transform="translate(40, 280) scale(3.2)">
-            <PigPart
-              v-if="pigPartsStore.selectedFaceProp?.path"
-              :path="pigPartsStore.selectedFaceProp.path"
-              :key="'faceProp-' + pigPartsStore.selectedFaceProp.path"
-              class="pig-face-prop"
-            />
-          </g>
+          <PigFeature
+            v-if="pigPartsStore.selectedFaceProp?.path"
+            :path="pigPartsStore.selectedFaceProp.path"
+            :key="'faceProp-' + pigPartsStore.selectedFaceProp.path"
+            :x="40"
+            :y="280"
+            :scale="3.2"
+            class="pig-face-prop"
+          />
         </g>
       </svg>
     </div>

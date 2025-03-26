@@ -4,7 +4,7 @@ export interface ConnectionPoint {
   y: number;
 }
 
-export interface PigPart {
+export interface PigFeature {
   id: string;
   name: string;
   path: string;
